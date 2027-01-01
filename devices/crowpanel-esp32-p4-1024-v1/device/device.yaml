@@ -55,8 +55,8 @@ esp32:
       # builds this can fail with "HS_MP: mempool create failed: no mem" and
       # trigger OTA rollback, so use dynamic buffers and keep hosted task
       # stacks in PSRAM.
-      #CONFIG_ESP_HOSTED_USE_MEMPOOL: "n"
-      #CONFIG_ESP_HOSTED_DFLT_TASK_FROM_SPIRAM: "y"
+      CONFIG_ESP_HOSTED_USE_MEMPOOL: "n"
+      CONFIG_ESP_HOSTED_DFLT_TASK_FROM_SPIRAM: "y"
       CONFIG_FREERTOS_THREAD_LOCAL_STORAGE_POINTERS: "1"
       CONFIG_LOG_DEFAULT_LEVEL: "2"
       #CONFIG_SPIRAM_FETCH_INSTRUCTIONS: y
@@ -78,9 +78,10 @@ external_components:
 
 espcontrol:
   id: espcontrol_app
+  # The native document is imported from these restored entities on first boot.
+  # The legacy entities remain live during the compatibility releases.
   panel_config:
     device_profile: ${device_slug}
-    storage: card_images
     button_order: button_order
     button_on_color: button_on_color
     buttons:
@@ -114,16 +115,6 @@ espcontrol:
         subpage_chunks: [subpage_14_config, subpage_14_config_ext, subpage_14_config_ext_2, subpage_14_config_ext_3, subpage_14_config_ext_4, subpage_14_config_ext_5, subpage_14_config_ext_6, subpage_14_config_ext_7]
       - config: button_15_config
         subpage_chunks: [subpage_15_config, subpage_15_config_ext, subpage_15_config_ext_2, subpage_15_config_ext_3, subpage_15_config_ext_4, subpage_15_config_ext_5, subpage_15_config_ext_6, subpage_15_config_ext_7]
-      - config: button_16_config
-        subpage_chunks: [subpage_16_config, subpage_16_config_ext, subpage_16_config_ext_2, subpage_16_config_ext_3, subpage_16_config_ext_4, subpage_16_config_ext_5, subpage_16_config_ext_6, subpage_16_config_ext_7]
-      - config: button_17_config
-        subpage_chunks: [subpage_17_config, subpage_17_config_ext, subpage_17_config_ext_2, subpage_17_config_ext_3, subpage_17_config_ext_4, subpage_17_config_ext_5, subpage_17_config_ext_6, subpage_17_config_ext_7]
-      - config: button_18_config
-        subpage_chunks: [subpage_18_config, subpage_18_config_ext, subpage_18_config_ext_2, subpage_18_config_ext_3, subpage_18_config_ext_4, subpage_18_config_ext_5, subpage_18_config_ext_6, subpage_18_config_ext_7]
-      - config: button_19_config
-        subpage_chunks: [subpage_19_config, subpage_19_config_ext, subpage_19_config_ext_2, subpage_19_config_ext_3, subpage_19_config_ext_4, subpage_19_config_ext_5, subpage_19_config_ext_6, subpage_19_config_ext_7]
-      - config: button_20_config
-        subpage_chunks: [subpage_20_config, subpage_20_config_ext, subpage_20_config_ext_2, subpage_20_config_ext_3, subpage_20_config_ext_4, subpage_20_config_ext_5, subpage_20_config_ext_6, subpage_20_config_ext_7]
 # ---------------------------------------------------------------------------
 # ESPHome core (device name from substitutions)
 # ---------------------------------------------------------------------------
@@ -132,9 +123,6 @@ esphome:
   friendly_name: ${friendly_name}
   build_flags:
     - "-Wno-deprecated-declarations"
-    # Avoid the ESP-IDF 6.1.1 startup cache fault on production P4 silicon.
-    #- "-DESPCONTROL_P4_V3_CACHE_STARTUP_WORKAROUND=1"
-    - "-Wl,--undefined=espcontrol_p4_v3_restore_cache_arbitration"
     # Force cached ESPHome objects to rebuild after the 2026.5
     # core/scheduler/watchdog changes; stale 2026.4 objects can boot-loop.
     - "-DESPCONTROL_ESPHOME_2026_5_REBUILD=1"
@@ -193,6 +181,9 @@ esphome:
         - lambda: 'id(screen_rotation_ready) = true;'
         - script.execute: apply_screen_rotation
 
+# The P4 panel has enough memory for additional native API clients. Allow
+# Home Assistant, ESPHome logs, and browser/configuration sessions to overlap
+# without rejecting connections at ESPHome's default five-client limit.
 api:
   max_connections: 8
 
@@ -259,7 +250,7 @@ ota:
         - script.execute: show_update_failed
 
 safe_mode:
-  id: crowpanel_esp32_p4
+  id: jc1060p470_safe_mode
 
 # ---------------------------------------------------------------------------
 # Shared infrastructure (API, logging, web server, restart button)
@@ -267,12 +258,6 @@ safe_mode:
 packages:
   psram_malloc: !include ../../../common/device/psram_malloc.yaml
   core_infra: !include ../../../common/device/core_infra.yaml
-
-# The 10.1" panel's USB-C serial output is exposed through a UART0 bridge.
-# ESPHome defaults ESP32-P4 logging to USB_SERIAL_JTAG, which leaves this port
-# showing only early ROM boot text and no application logs.
-logger:
-  hardware_uart: UART0
 
 # ---------------------------------------------------------------------------
 # Power management (LDO channel for DSI PHY)
@@ -342,7 +327,7 @@ light:
               - delay: 10ms
               - script.execute: backlight_apply_brightness
             else:
-              - script.execute: display_backlight_handle_off
+        - script.execute: display_backlight_handle_off
     on_state:
       then:
         - script.execute: display_backlight_handle_state
