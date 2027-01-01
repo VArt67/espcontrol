@@ -10,8 +10,8 @@ wifi:
 
 packages:
   setup:
-    url: https://github.com/VArt67/espcontrol/
-    ref: ${espcontrol_version}
+    url: https://github.com/VArt67/espcontrol
+    #ref: main      #${espcontrol_version}
     files:
       - devices/crowpanel-esp32-p4-1024-v1/packages.yaml
       - common/addon/device_builder.yaml
