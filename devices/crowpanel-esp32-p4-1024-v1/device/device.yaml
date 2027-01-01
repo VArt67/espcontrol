@@ -383,7 +383,7 @@ display:
 lvgl:
   id: main_lvgl
   displays: my_display
-  rotation: 90
+  rotation: 0
   byte_order: little_endian
 
 script:
