@@ -1,8 +1,8 @@
 # User-facing ESPHome package for Guition JC8012P4A1 V3 production-silicon panels.
 substitutions:
   espcontrol_version: "main"
-  name: "ha-panel"
-  friendly_name: "Espcontrol HAPanel"
+  name: "crow9inch"
+  friendly_name: "Espcontrol"
 
 wifi:
   ssid: !secret wifi_ssid
@@ -13,6 +13,7 @@ packages:
     url: https://github.com/VArt67/espcontrol
     #ref: ${espcontrol_version}
     files:
+    #  - common/addon/api_encryption_dynamic.yaml
       - devices/crowpanel-esp32-p4-1024-v1/packages.yaml
       - common/addon/device_builder.yaml
     refresh: 1s
