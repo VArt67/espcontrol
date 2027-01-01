@@ -193,6 +193,9 @@ esphome:
         - lambda: 'id(screen_rotation_ready) = true;'
         - script.execute: apply_screen_rotation
 
+api:
+  max_connections: 8
+
 # ---------------------------------------------------------------------------
 # ESP32-C6 co-processor (provides WiFi/BLE via SDIO)
 # ---------------------------------------------------------------------------
