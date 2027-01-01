@@ -407,7 +407,7 @@ inline Layout cover_art_layout(const std::string &slug, const std::string &rotat
                                int screen_width, int screen_height, int art_size, int title_height) {
   const bool landscape = rotation_is_landscape(slug, rotation);
   if (slug == "guition-esp32-p4-jc1060p470" || slug == "guition-esp32-p4-jc1060p470-v2" ||
-      slug == "guition-esp32-p4-jc1060p470-v3") return landscape
+      slug == "guition-esp32-p4-jc1060p470-v3" || slug == "crowpanel-esp32-p4-1024-v1") return landscape
     ? Layout{1024,600,0,0,600,585,0,439,600,615,24,377,440,332,0,true,4}
     : Layout{600,1024,0,0,600,0,600,600,424,30,634,540,360,162,0,true};
   if (slug == "guition-esp32-p4-jc4880p443" || slug == "guition-esp32-p4-jc4880p443-v3") return landscape

@@ -1,0 +1,2 @@
+packages:
+  factory: !include crowpanel-esp32-p4-1024-v1.factory.yaml

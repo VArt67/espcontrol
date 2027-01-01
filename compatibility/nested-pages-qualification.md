@@ -41,7 +41,7 @@ The user subsequently requested testing without disconnecting power; the
 automated crash-recovery qualification below replaces that manual workflow.
 
 The latest published stable release remains
-[v2.13.0](https://github.com/jtenniswood/espcontrol/releases/tag/v2.13.0).
+[v2.13.0](https://github.com/VArt67/espcontrol/releases/tag/v2.13.0).
 Its release contract declares native document version one; this branch still
 has no published minimum reader release and remains in dual-write mode.
 The rebase therefore does not establish the published depth-two reader floor

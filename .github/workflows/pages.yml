@@ -401,7 +401,7 @@ jobs:
       - name: Verify firmware assets
         run: |
           MISSING=false
-          OPTIONAL_FIRMWARE_SLUGS="guition-esp32-p4-jc8012p4a1 guition-esp32-p4-jc8012p4a1-v2 guition-esp32-p4-jc8012p4a1-v3 guition-esp32-p4-jc4880p443-v3 guition-esp32-p4-jc1060p470-v2 guition-esp32-p4-jc1060p470-v3 esp32-p4-86 esp32-p4-86-v3"
+          OPTIONAL_FIRMWARE_SLUGS="guition-esp32-p4-jc8012p4a1 guition-esp32-p4-jc8012p4a1-v2 crowpanel-esp32-p4-1024-v1  guition-esp32-p4-jc8012p4a1-v3 guition-esp32-p4-jc4880p443-v3 guition-esp32-p4-jc1060p470-v2 guition-esp32-p4-jc1060p470-v3 esp32-p4-86 esp32-p4-86-v3"
           for SLUG in $DEVICE_SLUGS; do
             MANIFEST="firmware/${SLUG}/manifest.json"
             if [ ! -f "$MANIFEST" ]; then
@@ -491,14 +491,14 @@ jobs:
           python3 scripts/check_public_firmware.py
           --base-url "${{ steps.deployment.outputs.page_url }}"
           --manifest devices/manifest.json
-          --optional-stable-slugs guition-esp32-p4-jc8012p4a1 guition-esp32-p4-jc8012p4a1-v2 guition-esp32-p4-jc8012p4a1-v3 guition-esp32-p4-jc4880p443-v3 guition-esp32-p4-jc1060p470-v2 guition-esp32-p4-jc1060p470-v3 esp32-p4-86 esp32-p4-86-v3
+          --optional-stable-slugs guition-esp32-p4-jc8012p4a1 guition-esp32-p4-jc8012p4a1-v2 crowpanel-esp32-p4-1024-v1 guition-esp32-p4-jc8012p4a1-v3 guition-esp32-p4-jc4880p443-v3 guition-esp32-p4-jc1060p470-v2 guition-esp32-p4-jc1060p470-v3 esp32-p4-86 esp32-p4-86-v3
           --retries 5
           --delay 20
 
   refresh-public-docs:
     name: Request public docs refresh
     if: >-
-      github.repository == 'jtenniswood/espcontrol' &&
+      github.repository == 'VArt67/espcontrol' &&
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.name == 'Build Release'
@@ -514,7 +514,7 @@ jobs:
             exit 0
           fi
 
-          if ! gh workflow run pages.yml --repo jtenniswood/espcontrol-docs --ref main \
+          if ! gh workflow run pages.yml --repo VArt67/espcontrol-docs --ref main \
             -f check_for_new_release=true; then
             echo "::warning::Could not notify the docs repository. Its scheduled release check will retry."
           fi
