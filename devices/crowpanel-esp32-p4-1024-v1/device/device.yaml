@@ -421,7 +421,7 @@ select:
     icon: "mdi:screen-rotation"
     optimistic: true
     restore_value: true
-    initial_option: "90"
+    initial_option: "0"
     options:
       - "0"
       - "90"
