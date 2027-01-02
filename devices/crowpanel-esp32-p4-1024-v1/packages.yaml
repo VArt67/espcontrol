@@ -8,8 +8,8 @@
 
 substitutions:
   cover_art_placeholder_file: "https://raw.githubusercontent.com/VArt67/espcontrol/main/common/assets/cover_art_placeholder.svg"
-  device_slug: "guition-esp32-p4-jc1060p470" #"crowpanel-esp32-p4-1024-v1"
-  firmware_manifest_slug: "guition-esp32-p4-jc1060p470" #"crowpanel-esp32-p4-1024-v1""crowpanel-esp32-p4-1024-v1"
+  device_slug: "guition-esp32-p4-jc1060p470-v3" #"crowpanel-esp32-p4-1024-v1"
+  firmware_manifest_slug: "guition-esp32-p4-jc1060p470-v3" #"crowpanel-esp32-p4-1024-v1""crowpanel-esp32-p4-1024-v1"
   firmware_version: "dev"
   screensaver_camera_supported: "true"
   screen_width: "1024"
